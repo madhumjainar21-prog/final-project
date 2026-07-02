@@ -3,7 +3,23 @@ import axios from "axios";
 // Shared Axios instance (PRD v4.0 Sec 11). NOTE: no session token is attached —
 // authentication is intentionally omitted for this build phase. Employee-scoped
 // requests pass employee_id explicitly instead.
-const baseURL = import.meta.env.VITE_API_BASE || "http://localhost:8000";
+// Backend base URL resolution order:
+//   1. Explicit VITE_API_BASE (set in .env / .env.local) always wins.
+//   2. GitHub Codespaces: the browser sits on `<name>-5173.app.github.dev`,
+//      so derive the backend by swapping the forwarded port to 8000. This makes
+//      the app work out-of-the-box in a Codespace with no env file.
+//   3. Local dev fallback.
+function resolveBaseURL() {
+  if (import.meta.env.VITE_API_BASE) return import.meta.env.VITE_API_BASE;
+  if (typeof window !== "undefined") {
+    const { host, protocol } = window.location;
+    if (host.includes(".app.github.dev")) {
+      return `${protocol}//${host.replace(/-5173\./, "-8000.")}`;
+    }
+  }
+  return "http://localhost:8000";
+}
+const baseURL = resolveBaseURL();
 
 const api = axios.create({ baseURL, timeout: 120000 });
 

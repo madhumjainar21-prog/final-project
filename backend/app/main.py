@@ -40,10 +40,13 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# CORS for the Vite dev server.
+# CORS for the Vite dev server. The regex additionally allows any GitHub
+# Codespaces forwarded origin (https://<name>-5173.app.github.dev) so the app
+# works in a Codespace without hardcoding the rotating codespace name.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[settings.frontend_origin, "http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origin_regex=r"https://.*\.app\.github\.dev",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
