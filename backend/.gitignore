@@ -1,0 +1,18 @@
+# Environment / secrets
+.env
+
+# Local data stores
+chroma_store/
+file_storage/
+
+# Generated sample upload fixtures (regenerate with scripts/make_fixtures.py)
+fixtures/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/

@@ -1,0 +1,57 @@
+[project]
+name = "resume-job-matching-engine"
+version = "4.0.0"
+description = "Resume-to-Job Matching Engine — FastAPI + LangChain + ChromaDB + MongoDB Atlas + Gemini (MVP, auth intentionally omitted)"
+requires-python = ">=3.11"
+#
+# Version constraints use floors (not exact pins) so pip can resolve wheels for
+# the installed interpreter — this repo targets Python 3.11–3.14. LangChain is
+# capped to the 0.3.x line the code was written against.
+#
+dependencies = [
+    # --- API / server ---
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.34",
+    "python-multipart>=0.0.20",
+    "pydantic>=2.9,<3",
+    "pydantic-settings>=2.6",
+    "python-dotenv>=1.0",
+
+    # --- Persistence (MongoDB Atlas) ---
+    "motor>=3.6",
+    "pymongo>=4.9",
+
+    # --- LangChain orchestration layer ---
+    "langchain>=0.3,<0.4",
+    "langchain-core>=0.3,<0.4",
+    "langchain-community>=0.3,<0.4",
+    "langchain-text-splitters>=0.3,<0.4",
+    "langchain-huggingface>=0.1,<0.3",
+    "langchain-chroma>=0.1,<0.3",
+    "langchain-google-genai>=2,<3",
+
+    # --- Vector store ---
+    "chromadb>=0.5",
+
+    # --- Embeddings (dedicated model — never Gemini) ---
+    "sentence-transformers>=3",
+
+    # --- Document loading / parsing ---
+    "pypdf>=5",
+    "docx2txt>=0.8",
+    "python-docx>=1.1",
+
+    # --- File signature validation (pure-Python, cross-platform) ---
+    "filetype>=1.2",
+
+    # --- Use the OS trust store for TLS (needed behind corporate SSL proxies
+    #     that intercept https, e.g. for the huggingface.co model download) ---
+    "truststore>=0.9",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["app"]
